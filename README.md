@@ -1,3 +1,3 @@
 # chess
 
-An open-source chess lib designed with CADbuildr
+An open-source chess lib designed with CADBuildr
