@@ -1,3 +1,4 @@
+from typing import ClassVar
 # %%
 from cadbuildr.foundation import Sketch, Lathe, PlaneFactory, Extrusion, show
 from chess.utils import ChessPiece
@@ -5,12 +6,12 @@ from chess.utils import ChessPiece
 
 class Rook(ChessPiece):
     # Rook-specific dimensions
-    HEAD_ARC_HEIGHT = 34.2
-    HEAD_ARC_ANGLE = 50
-    BATTLEMENT_WIDTH = 8.5
-    BATTLEMENT_HEIGHT = 8
-    CROSS_SIZE = 7
-    CROSS_WIDTH = 12
+    HEAD_ARC_HEIGHT: ClassVar[float] = 34.2
+    HEAD_ARC_ANGLE: ClassVar[float] = 50
+    BATTLEMENT_WIDTH: ClassVar[float] = 8.5
+    BATTLEMENT_HEIGHT: ClassVar[float] = 8
+    CROSS_SIZE: ClassVar[float] = 7
+    CROSS_WIDTH: ClassVar[float] = 12
 
     def __init__(self):
         super().__init__()

@@ -1,3 +1,4 @@
+from typing import ClassVar
 # %%
 from cadbuildr.foundation import (
     Assembly,
@@ -20,8 +21,8 @@ from chess.rook_part import Rook
 
 
 class ChessBoard(Assembly):
-    TILE_SIZE = 40  # Size of each square on the board
-    BOARD_SIZE = 8  # Number of squares per dimension (8x8 for chess)
+    TILE_SIZE: ClassVar[int] = 40  # Size of each square on the board
+    BOARD_SIZE: ClassVar[int] = 8  # Number of squares per dimension (8x8 for chess)
 
     def __init__(self):
         super().__init__()
@@ -121,7 +122,7 @@ class ChessBoard(Assembly):
                     self.add_component(piece_instance, tf.get_tf())
 
 
-# if __name__ == "__main__":
-show(ChessBoard())
+if __name__ == "__main__":
+    show(ChessBoard())
 
 # %%

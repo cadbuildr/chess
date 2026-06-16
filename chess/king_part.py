@@ -1,3 +1,4 @@
+from typing import ClassVar
 # %%
 from cadbuildr.foundation import (
     Sketch,
@@ -13,14 +14,14 @@ from chess.utils import ChessPiece
 
 class King(ChessPiece):
     # King-specific dimensions
-    CROWN_ARC_HEIGHT = 44.02
-    CROWN_ARC_ANGLE = 85
-    HEAD_WIDTH = 5
-    HEAD_HEIGHT = 10
-    TOP_WIDTH = 8
-    CROSS_HEIGHT = 15
-    CROSS_WIDTH = 2
-    NUM_CROSS_CUTS = 6
+    CROWN_ARC_HEIGHT: ClassVar[float] = 44.02
+    CROWN_ARC_ANGLE: ClassVar[float] = 85
+    HEAD_WIDTH: ClassVar[float] = 5
+    HEAD_HEIGHT: ClassVar[float] = 10
+    TOP_WIDTH: ClassVar[float] = 8
+    CROSS_HEIGHT: ClassVar[float] = 15
+    CROSS_WIDTH: ClassVar[float] = 2
+    NUM_CROSS_CUTS: ClassVar[int] = 6
 
     def __init__(self):
         super().__init__()

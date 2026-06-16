@@ -1,3 +1,4 @@
+from typing import ClassVar
 # %%
 from cadbuildr.foundation import Sketch, Lathe, show
 from chess.utils import ChessPiece
@@ -5,10 +6,10 @@ from chess.utils import ChessPiece
 
 class Queen(ChessPiece):
     # Queen-specific dimensions
-    CROWN_HEIGHT = 42.43
-    CROWN_ANGLE = 90
-    SPIKE_HEIGHT = 15
-    SPIKE_WIDTH = 5
+    CROWN_HEIGHT: ClassVar[float] = 42.43
+    CROWN_ANGLE: ClassVar[float] = 90
+    SPIKE_HEIGHT: ClassVar[float] = 15
+    SPIKE_WIDTH: ClassVar[float] = 5
 
     def __init__(self):
         super().__init__()

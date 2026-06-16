@@ -1,0 +1,49 @@
+name: Deploy chess github-io to Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: github-io
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Build
+        env:
+          # Public site renders chess live against the hosted kernel-api. Set a
+          # CADBuildr publishable keyId (repo Variables) to enable the live mesh;
+          # without it the World Labs splat still renders and chess is skipped.
+          VITE_KERNEL_API_BASE_URL: ${{ vars.VITE_KERNEL_API_BASE_URL || 'https://kernel-api.cadbuildr.com' }}
+          VITE_CADBUILDR_KEY_ID: ${{ vars.VITE_CADBUILDR_KEY_ID }}
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: github-io/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
