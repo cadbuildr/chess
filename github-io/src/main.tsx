@@ -16,9 +16,9 @@ const SPLAT_GROUND_OFFSET = 3.55796
 // Chess-on-table placement, centered on the platform (tuned in-browser).
 const INITIAL = { x: -0.5, y: -0.14, z: 0.1, scale: 0.005, rotY: -0.2 }
 
-// Fixed opening camera pose. Tweak live (orbit, read the HUD) and lock the values.
-const CAMERA_START: [number, number, number] = [2.3, 1.4, 3.4]
-const CAMERA_TARGET: [number, number, number] = [INITIAL.x, INITIAL.y + 0.6, INITIAL.z]
+// Fixed opening camera pose (tuned in-browser).
+const CAMERA_START: [number, number, number] = [-7.88, 4.52, -3.29]
+const CAMERA_TARGET: [number, number, number] = [-0.5, 0.46, 0.1]
 
 type Status = 'loading-splat' | 'building' | 'ready' | 'error'
 
