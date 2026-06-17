@@ -1,6 +1,6 @@
 import { CadbuildrProvider, MeshGroup, useCadbuildrRender } from '@cadbuildr/sdk-react'
 import type { KernelDag } from '@cadbuildr/cad-kernel-r3f'
-import { Component, useEffect, useState, type ReactNode } from 'react'
+import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
 import { runChessToDag } from './cadRuntime'
 
 // CADBuildr Foundation is Z-up in millimetres; R3F is Y-up. MeshGroup applies
@@ -43,26 +43,29 @@ interface ChessMeshProps {
 
 function ChessMesh({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, onStatus }: ChessMeshProps) {
   const [dag, setDag] = useState<KernelDag | null>(null)
+  const onStatusRef = useRef(onStatus)
+  onStatusRef.current = onStatus
 
+  // Build the DAG once — position/scale are just render props, not rebuild triggers.
   useEffect(() => {
     let cancelled = false
-    onStatus?.('building')
+    onStatusRef.current?.('building')
     runChessToDag(CHESS_PYTHON)
       .then((next) => {
         if (!cancelled) setDag(next)
       })
       .catch((error) => {
-        if (!cancelled) onStatus?.('error', error instanceof Error ? error.message : String(error))
+        if (!cancelled) onStatusRef.current?.('error', error instanceof Error ? error.message : String(error))
       })
     return () => {
       cancelled = true
     }
-  }, [onStatus])
+  }, [])
 
   const { meshPayload } = useCadbuildrRender({ dag })
   useEffect(() => {
-    if (meshPayload) onStatus?.('ready')
-  }, [meshPayload, onStatus])
+    if (meshPayload) onStatusRef.current?.('ready')
+  }, [meshPayload])
 
   if (!meshPayload) return null
   return (
