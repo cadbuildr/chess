@@ -98,6 +98,47 @@ function App() {
         />
       </Canvas>
 
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 5,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 16,
+          textAlign: 'center',
+          padding: 24,
+          background: 'radial-gradient(circle at 50% 38%, rgba(40,18,10,.4), rgba(8,5,4,.82))',
+          color: '#ffd9bf',
+          font: '14px/1.5 ui-sans-serif, system-ui, sans-serif',
+          opacity: status === 'ready' ? 0 : 1,
+          pointerEvents: status === 'ready' ? 'none' : 'auto',
+          transition: 'opacity .7s ease',
+        }}
+      >
+        {status !== 'error' && <div className="loader-ring" />}
+        <div style={{ fontSize: 16, fontWeight: 600 }}>
+          {status === 'building' ? (
+            <>
+              Meshing chess geometry<span className="loader-dots" />
+            </>
+          ) : status === 'error' ? (
+            'Could not reach kernel-api'
+          ) : (
+            <>
+              Entering the world<span className="loader-dots" />
+            </>
+          )}
+        </div>
+        <div style={{ fontSize: 12.5, color: status === 'error' ? '#ffb4a2' : '#d39a78', maxWidth: 380 }}>
+          {status === 'error'
+            ? error ?? 'The browser could not mint a session token or reach the kernel.'
+            : 'Running the cadbuildr/chess library in your browser (Pyodide) and meshing it live via kernel-api — the first load takes a moment.'}
+        </div>
+      </div>
+
       <aside
         style={{
           position: 'absolute',
