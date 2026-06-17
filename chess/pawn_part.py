@@ -1,3 +1,4 @@
+from typing import ClassVar
 # %%
 from cadbuildr.foundation import Sketch, Lathe, show
 from chess.utils import ChessPiece
@@ -5,9 +6,9 @@ from chess.utils import ChessPiece
 
 class Pawn(ChessPiece):
     # Pawn-specific dimensions
-    BODY_ARC_HEIGHT = 24.06
-    BODY_ARC_ANGLE = 50
-    HEAD_RADIUS = 9
+    BODY_ARC_HEIGHT: ClassVar[float] = 24.06
+    BODY_ARC_ANGLE: ClassVar[float] = 50
+    HEAD_RADIUS: ClassVar[float] = 9
 
     def __init__(self):
         super().__init__()

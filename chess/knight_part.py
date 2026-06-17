@@ -1,3 +1,4 @@
+from typing import ClassVar
 # %%
 from cadbuildr.foundation import Sketch, Lathe, Extrusion, show
 from chess.utils import ChessPiece
@@ -5,9 +6,9 @@ from chess.utils import ChessPiece
 
 class Knight(ChessPiece):
     # Knight-specific dimensions
-    NECK_HEIGHT = 16.97
-    HEAD_WIDTH = 13.05
-    HEAD_EXTRUSION = 5
+    NECK_HEIGHT: ClassVar[float] = 16.97
+    HEAD_WIDTH: ClassVar[float] = 13.05
+    HEAD_EXTRUSION: ClassVar[float] = 5
 
     def __init__(self):
         super().__init__()

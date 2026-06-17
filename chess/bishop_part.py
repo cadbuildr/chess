@@ -1,3 +1,4 @@
+from typing import ClassVar
 # %%
 from cadbuildr.foundation import Sketch, Lathe, show
 from chess.utils import ChessPiece
@@ -5,8 +6,8 @@ from chess.utils import ChessPiece
 
 class Bishop(ChessPiece):
     # Bishop-specific dimensions
-    HEAD_HEIGHT = 45
-    HEAD_ANGLE = 45
+    HEAD_HEIGHT: ClassVar[float] = 45
+    HEAD_ANGLE: ClassVar[float] = 45
 
     def __init__(self):
         super().__init__()

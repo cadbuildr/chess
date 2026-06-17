@@ -1,3 +1,4 @@
+from typing import ClassVar
 # %%
 from cadbuildr.foundation import Part, Sketch, Axis, Line, Point
 
@@ -6,10 +7,10 @@ class ChessPiece(Part):
     """Base class for all chess pieces"""
 
     # Common dimensions
-    BASE_DIAMETER = 30  # Width of base
-    BASE_HEIGHT = 3  # Height of first vertical section
-    STEM_HEIGHT = 2  # Height of stem connection
-    TOTAL_HEIGHT = 75  # Standard height for pieces
+    BASE_DIAMETER: ClassVar[float] = 30  # Width of base
+    BASE_HEIGHT: ClassVar[float] = 3  # Height of first vertical section
+    STEM_HEIGHT: ClassVar[float] = 2  # Height of stem connection
+    TOTAL_HEIGHT: ClassVar[float] = 75  # Standard height for pieces
 
     def __init__(self):
         super().__init__()
