@@ -29,40 +29,32 @@ class ChessBoard(Assembly):
         self.create_board()
         self.add_pieces()
 
+    FRAME_BORDER: ClassVar[float] = 22.0  # solid border around the playing field
+    BOARD_THICK: ClassVar[float] = 15.0
+    INLAY_T: ClassVar[float] = 3.0  # squares are 3 mm veneer tiles inlaid into a pocket, flush with the top
+
     def create_board(self):
-        # material_dark = Material()
-        # material_dark.set_diffuse_colorRGB(0, 0, 0)  # Black squares
-
-        # material_light = Material()
-        # material_light.set_diffuse_colorRGB(255, 255, 255)  # White squares
-
+        """A framed board: one 15 mm frame with a 3 mm pocket, 64 inlaid squares flush with its top."""
+        field = self.BOARD_SIZE * self.TILE_SIZE
+        frame = Part()
+        frame.name.value = "board_frame"
+        sk = Sketch(frame.xy())
+        frame.add_operation(Extrusion(Square.from_center_and_side(Point(sk, 0, 0), field + 2 * self.FRAME_BORDER), self.BOARD_THICK))
+        top = Sketch(frame.xy().get_parallel_plane(self.BOARD_THICK))
+        frame.add_operation(Extrusion(Square.from_center_and_side(Point(top, 0, 0), field), -self.INLAY_T, cut=True))
+        frame.paint("grey")
+        self.add_component(frame)
+        z_inlay = self.BOARD_THICK - self.INLAY_T
         for row in range(self.BOARD_SIZE):
             for col in range(self.BOARD_SIZE):
-                # Create a square for each tile
                 square = Part()
                 sketch = Sketch(square.xy())
-                tile = Square.from_center_and_side(Point(sketch, 0, 0), self.TILE_SIZE)
-                extrusion = Extrusion(tile, 5)  # Give some thickness to tiles
-                square.add_operation(extrusion)
-
-                # Apply material based on checkerboard pattern
-                if (row + col) % 2 == 0:
-                    square.paint("plywood")
-                else:
-                    square.paint("grey")
-
-                # Translate the square to the proper position
+                square.add_operation(Extrusion(Square.from_center_and_side(Point(sketch, 0, 0), self.TILE_SIZE - 0.2), self.INLAY_T))
+                square.paint("plywood" if (row + col) % 2 == 0 else "grey")
                 tf = TFHelper()
-                tf.translate_x(
-                    col * self.TILE_SIZE
-                    - (self.BOARD_SIZE / 2) * self.TILE_SIZE
-                    + self.TILE_SIZE / 2
-                )
-                tf.translate_y(
-                    row * self.TILE_SIZE
-                    - (self.BOARD_SIZE / 2) * self.TILE_SIZE
-                    + self.TILE_SIZE / 2
-                )
+                tf.translate_x(col * self.TILE_SIZE - field / 2 + self.TILE_SIZE / 2)
+                tf.translate_y(row * self.TILE_SIZE - field / 2 + self.TILE_SIZE / 2)
+                tf.translate_z(z_inlay)
                 self.add_component(square, tf.get_tf())
 
     def add_pieces(self):
@@ -116,9 +108,11 @@ class ChessBoard(Assembly):
 
                     # Translate the piece to the correct position
                     tf = TFHelper()
+                    if color == "white":  # face the opponent (knights)
+                        tf.rotate_deg((0, 0, 1), 180)
                     tf.translate_x(x_pos)
                     tf.translate_y(y_pos)
-                    tf.translate_z(5)  # Lift the piece slightly above the board
+                    tf.translate_z(self.BOARD_THICK)  # pieces stand on the board's top face
                     self.add_component(piece_instance, tf.get_tf())
 
 
