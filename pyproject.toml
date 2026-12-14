@@ -13,3 +13,6 @@ logo = "logo.png"
 
 [tool.cadbuildr.dependencies]
 cadbuildr-foundation = "^0.2.12"
+
+[tool.cadbuildr.hub]
+preview = "preview.png"
