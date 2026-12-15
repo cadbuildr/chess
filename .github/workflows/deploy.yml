@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -28,15 +28,28 @@ jobs:
       - run: npm ci
       - name: Build
         env:
-          # Public site renders chess live against the hosted kernel-api. Set a
-          # CADBuildr publishable keyId (repo Variables) to enable the live mesh;
-          # without it the World Labs splat still renders and chess is skipped.
+          # The publishable keyId (repo Variables) is what lets the GitHub Pages
+          # copy ask the hosted kernel-api for the mesh. The copy on
+          # cadbuildr--chess.cadbuildr.io needs no key.
           VITE_KERNEL_API_BASE_URL: ${{ vars.VITE_KERNEL_API_BASE_URL || 'https://kernel-api.cadbuildr.com' }}
           VITE_CADBUILDR_KEY_ID: ${{ vars.VITE_CADBUILDR_KEY_ID }}
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: github-io/dist
+      # The CADbuildr site host publishes this branch at
+      # https://cadbuildr--chess.cadbuildr.io (see pyproject.toml).
+      - name: Push the built site to gh-pages
+        working-directory: github-io/dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "site: built from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
 
   deploy:
     needs: build

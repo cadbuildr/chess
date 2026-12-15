@@ -5,19 +5,15 @@ import {
 } from '@cadbuildr/cad-pyodide-runtime'
 import type { KernelDag } from '@cadbuildr/cad-kernel-r3f'
 import { loadPyodide } from 'pyodide'
+import { FOUNDATION_WHEEL_URL, siteUrl } from './site'
 
 // In-browser CADBuildr Foundation runtime: boot Pyodide once, install Foundation
 // and the chess library wheel, then run the chess scene Python to capture its DAG.
 
 const PYODIDE_VERSION = '0.29.4'
 const PYODIDE_INDEX_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`
-// The runtime defaults the package name to "foundation-core"; the published
-// distribution is "cadbuildr-foundation" (imported as cadbuildr.foundation).
-const FOUNDATION_PACKAGE_NAME = 'cadbuildr-foundation'
 const FOUNDATION_IMPORT_PATH = 'cadbuildr.foundation'
-const FOUNDATION_VERSION = '0.2.12'
-const BASE_URL = import.meta.env.BASE_URL || '/'
-const CHESS_WHEEL = `${BASE_URL}local-chess/chess-0.0.0-py3-none-any.whl`
+const CHESS_WHEEL = 'local-chess/chess-0.0.0-py3-none-any.whl'
 
 // The runtime patches builtins.show to capture the DAG, but scripts call
 // `from cadbuildr.foundation import show`. Rebind the module's show to the hook.
@@ -41,10 +37,11 @@ function boot(): Promise<PyodideLike> {
         loadPyodide: (config) =>
           loadPyodide({ indexURL: config.indexURL }) as unknown as Promise<PyodideLike>,
         indexURL: PYODIDE_INDEX_URL,
-        packages: { foundation: FOUNDATION_VERSION, foundationPackageName: FOUNDATION_PACKAGE_NAME },
+        // The runtime installs `<name><version>`; a wheel URL with "*" installs that wheel.
+        packages: { foundation: '*', foundationPackageName: FOUNDATION_WHEEL_URL },
         foundationImportPath: FOUNDATION_IMPORT_PATH,
       })
-      const wheelUrl = new URL(CHESS_WHEEL, location.origin).href
+      const wheelUrl = siteUrl(CHESS_WHEEL)
       await pyodide.runPythonAsync(
         `import micropip\nawait micropip.install(${JSON.stringify(wheelUrl)}, deps=False)`,
       )

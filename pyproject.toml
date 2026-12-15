@@ -6,13 +6,20 @@ packages = [{include = "chess"}]
 
 [tool.poetry.dependencies]
 python = "^3.10"
-cadbuildr-foundation = "^0.2.12"
+cadbuildr-foundation = ">=0.2.12,<0.5.0"
 
 [tool.cadbuildr]
 logo = "logo.png"
 
 [tool.cadbuildr.dependencies]
-cadbuildr-foundation = "^0.2.12"
+cadbuildr-foundation = ">=0.2.12,<0.5.0"
+
+# The site in github-io/ is built by .github/workflows/deploy.yml and pushed
+# to the gh-pages branch; the CADbuildr site host publishes that branch at
+# https://cadbuildr--chess.cadbuildr.io
+[tool.cadbuildr.project.site]
+dir = "."
+branch = "gh-pages"
 
 [tool.cadbuildr.hub]
 preview = "preview.png"
