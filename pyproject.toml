@@ -23,3 +23,10 @@ branch = "gh-pages"
 
 [tool.cadbuildr.hub]
 preview = "preview.png"
+
+# Without this, `pip install .` falls back to setuptools, which does not read
+# the Poetry tables above: the package installs as chess 0.0.0 with no
+# dependencies.
+[build-system]
+requires = ["poetry-core>=1.9"]
+build-backend = "poetry.core.masonry.api"
