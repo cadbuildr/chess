@@ -1,25 +1,30 @@
-import { CadbuildrProvider, MeshGroup, useCadbuildrRender } from '@cadbuildr/sdk-react'
+import { CadbuildrProvider, MeshGroup, useCadbuildrRender, type SerializedMeshPayload } from '@cadbuildr/sdk-react'
 import type { KernelDag } from '@cadbuildr/cad-kernel-r3f'
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
+import CHESS_PYTHON from '../examples/chess-on-table.py?raw'
 import { runChessToDag } from './cadRuntime'
+import { KEYLESS_TOKEN, ON_CADBUILDR_SITE, keylessFetch, loadBuiltMesh } from './site'
 
 // CADBuildr Foundation is Z-up in millimetres; R3F is Y-up. MeshGroup applies
 // this via its rotation prop.
 const CAD_Z_UP_TO_Y_UP: [number, number, number] = [-Math.PI / 2, 0, 0]
 
-// A full chess set on a table, authored entirely in the cadbuildr/chess library.
-const CHESS_PYTHON = `from cadbuildr.foundation import show
-from chess.table_scene import ChessOnTable
-
-show(ChessOnTable())
-`
+// A full chess set on a table, authored entirely in the cadbuildr/chess library:
+// `examples/chess-on-table.py`. The site workflow builds that file ahead; the
+// page draws the built mesh, and runs the file in the browser only when this
+// copy of the site has no built mesh.
+const BUILT_ID = 'chess-on-table'
 
 const baseUrl = (import.meta.env.VITE_KERNEL_API_BASE_URL as string | undefined) || undefined
 const keyId = (import.meta.env.VITE_CADBUILDR_KEY_ID as string | undefined) || undefined
 const envToken = (import.meta.env.VITE_CADBUILDR_SESSION_TOKEN as string | undefined) || undefined
-// CadbuildrProvider requires keyId OR sessionToken even against a no-auth dev
-// kernel-api (which ignores the token). Fall back to a placeholder.
-const auth = keyId ? { keyId } : { sessionToken: envToken || 'local-dev' }
+// On its own CADbuildr site the page needs no key. Elsewhere it uses the
+// publishable key built into the page, or a session token for local checks.
+const auth = envToken
+  ? { sessionToken: envToken }
+  : keyId && !ON_CADBUILDR_SITE
+    ? { keyId }
+    : { sessionToken: KEYLESS_TOKEN, fetchImpl: keylessFetch }
 
 class CadErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
   state = { hasError: false }
@@ -43,6 +48,7 @@ interface ChessMeshProps {
 
 function ChessMesh({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, onStatus }: ChessMeshProps) {
   const [dag, setDag] = useState<KernelDag | null>(null)
+  const [built, setBuilt] = useState<SerializedMeshPayload | null>(null)
   const onStatusRef = useRef(onStatus)
   onStatusRef.current = onStatus
 
@@ -50,8 +56,14 @@ function ChessMesh({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, onSt
   useEffect(() => {
     let cancelled = false
     onStatusRef.current?.('building')
-    runChessToDag(CHESS_PYTHON)
-      .then((next) => {
+    loadBuiltMesh(BUILT_ID)
+      .then(async (mesh) => {
+        if (cancelled) return
+        if (mesh) {
+          setBuilt(mesh)
+          return
+        }
+        const next = await runChessToDag(CHESS_PYTHON)
         if (!cancelled) setDag(next)
       })
       .catch((error) => {
@@ -62,7 +74,8 @@ function ChessMesh({ position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, onSt
     }
   }, [])
 
-  const { meshPayload } = useCadbuildrRender({ dag })
+  const { meshPayload: live } = useCadbuildrRender({ dag })
+  const meshPayload = built ?? live
   useEffect(() => {
     if (meshPayload) onStatusRef.current?.('ready')
   }, [meshPayload])
