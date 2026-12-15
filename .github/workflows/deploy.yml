@@ -22,9 +22,22 @@ jobs:
         working-directory: github-io
     steps:
       - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # The page shows the scene from these files, so a visitor needs no
+      # Python download and no kernel call (github-io/README.md).
+      - name: Build the scene the page shows (mesh, GLB, STEP, thumbnail)
+        working-directory: .
+        run: |
+          uv venv --python 3.12 .site-venv
+          uv pip install --python .site-venv/bin/python .
+          uv tool install --python 3.12 "cadbuildr-cli[mcp] @ git+https://github.com/cadbuildr/cli@v0.2.0"
+          cadbuildr mcp --install-browser
+          cadbuildr artifact build github-io/examples/*.py \
+            -o github-io/public/cadbuildr --python .site-venv/bin/python
       - run: npm ci
       - name: Build
         env:
