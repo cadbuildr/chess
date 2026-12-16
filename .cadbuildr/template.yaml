@@ -48,10 +48,10 @@ documents:
     title: Building the chess set and its table
     model: chess-on-table
     steps:
-      - { title: "Table top", parts: [table_top], note: "Lay the top face down on a soft surface." }
-      - { title: "Legs", parts: [leg], note: "Glue and screw each leg under its corner of the top, then turn the table over onto its legs." }
+      - { title: "Table top", parts: [table_top], note: "The top is the base everything else goes on." }
+      - { title: "Legs", parts: [leg], note: "Fix one leg under each corner of the top, flush with both edges." }
       - { title: "Board frame", parts: [board_frame], note: "Centre the board on the table. It is loose: no glue." }
-      - { title: "Inlay", parts: [inlay_tile], note: "Glue the 64 tiles into the pocket, a1 dark, alternating colours." }
+      - { title: "Inlay", parts: [inlay_tile], note: "Set the 64 tiles in the pocket, alternating colours, with a dark square at each player's left corner (a1)." }
       - { title: "Pawns", parts: [pawn], note: "White on rank 2, black on rank 7." }
       - { title: "Rooks, knights and bishops", parts: [rook, knight, bishop], note: "Rooks in the corners, knights next to them, then bishops." }
       - { title: "Queens and kings", parts: [queen, king], note: "The queen stands on her own colour: white queen d1, black queen d8." }
