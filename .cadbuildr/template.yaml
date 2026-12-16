@@ -1,0 +1,25 @@
+# How this project's Hub page is set up (docs: project templates).
+# The template itself is picked in pyproject.toml: hardware-project, which
+# adds the Requirements and BOM views (requirements/requirements.csv, bom/bom.csv).
+
+# The 3D views, whole set first. Each file builds the model and calls show().
+models:
+  on-table: { title: Set on its table, file: views/on_table.py, description: "Board, 32 pieces and the table, joined by anchors" }
+  board: { title: Board, file: views/board.py, description: The inlaid board with the pieces in their starting position }
+  king: { title: King, file: views/king.py, description: "The tallest piece: a turned body with a cross" }
+  knight: { title: Knight, file: views/knight.py, description: "A turned base with a flat, extruded head" }
+
+tables:
+  bom:
+    column_labels:
+      make: Make
+      material: Material
+
+guidance: |
+  Pieces live in chess/*_part.py, the board and starting position in
+  chess/board_assy.py, the table in chess/table_scene.py. A piece stands on a
+  square by joining its `base` anchor to the board's square anchor
+  (`a1` ... `h8`); do not place parts with raw translations.
+  After a change to the design, run `python bom/make_bom.py` and commit
+  bom/bom.csv with it (quantities are counted from the model). Keep
+  requirements/requirements.csv in step with the dimensions it cites.

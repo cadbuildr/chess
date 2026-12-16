@@ -25,6 +25,9 @@ packages = ["chess"]
 [tool.cadbuildr]
 logo = "logo.png"
 
+[tool.cadbuildr.project]
+template = "hardware-project"
+
 # The site in github-io/ is built by .github/workflows/deploy.yml and pushed
 # to the gh-pages branch; the CADbuildr site host publishes that branch at
 # https://cadbuildr--chess.cadbuildr.io
