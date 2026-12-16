@@ -1,0 +1,20 @@
+# The story the Hub plays at /projects/cadbuildr/chess/story
+# (schema: @buildr/project-model/story). Part names are the instances of
+# the chess-on-table entry; captions starting with # are README sections.
+version: 1
+entry: chess-on-table
+title: Chess
+look: studio
+beats:
+  - orbit: { turns: 0.5, from: iso }
+    caption: "#chess"
+  - focus: { parts: ["table_top", "leg*"], from: front }
+    title: The table
+    caption: The legs hang from anchors under the top, and the board sits on the top's anchor.
+  - explode: { groups: [["king*", "queen*", "rook*", "bishop*", "knight*", "pawn*"], ["board_frame", "inlay_tile*"], ["table_top"], ["leg*"]], distance: 0.5 }
+    title: How it goes together
+    caption: Each piece is joined to its square and each tile to its inlay pocket, so the starting position is data, not coordinates.
+  - focus: { parts: ["king*", "queen*"], from: iso, zoom: 0.9 }
+    title: The pieces
+    caption: A Staunton set. The black pieces turn 180° on their squares so the knights face each other.
+  - orbit: { turns: 0.25, from: iso-back }
