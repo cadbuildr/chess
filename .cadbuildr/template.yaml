@@ -23,3 +23,35 @@ guidance: |
   After a change to the design, run `python bom/make_bom.py` and commit
   bom/bom.csv with it (quantities are counted from the model). Keep
   requirements/requirements.csv in step with the dimensions it cites.
+
+# Manufacturing drawings and the assembly step book: PDFs built from this
+# code by `cadbuildr documents build`, stored on the Hub against the commit
+# they were built from (Documents tab). Part numbers and materials are the
+# BOM's; a piece has one drawing for both colours (-D grey, -L natural).
+documents:
+  drawings:
+    sheet: A3
+    projection: first-angle
+    owner: CADbuildr
+    parts:
+      - { model: king, title: "Piece, king", part_number: CHS-301, material: "PLA (-D grey, -L natural)", finish: "Printed, 0.2 mm layers" }
+      - { file: views/parts/queen.py, title: "Piece, queen", part_number: CHS-302, material: "PLA (-D grey, -L natural)", finish: "Printed, 0.2 mm layers" }
+      - { file: views/parts/rook.py, title: "Piece, rook", part_number: CHS-303, material: "PLA (-D grey, -L natural)", finish: "Printed, 0.2 mm layers" }
+      - { file: views/parts/bishop.py, title: "Piece, bishop", part_number: CHS-304, material: "PLA (-D grey, -L natural)", finish: "Printed, 0.2 mm layers" }
+      - { model: knight, title: "Piece, knight", part_number: CHS-305, material: "PLA (-D grey, -L natural)", finish: "Printed, 0.2 mm layers" }
+      - { file: views/parts/pawn.py, title: "Piece, pawn", part_number: CHS-306, material: "PLA (-D grey, -L natural)", finish: "Printed, 0.2 mm layers" }
+      - { file: views/parts/board_frame.py, title: "Frame, board", part_number: CHS-100-D, material: "Birch plywood 15 mm", finish: "Grey stain" }
+      - { file: views/parts/inlay_tile.py, title: "Tile, inlay", part_number: CHS-110, material: "Birch plywood 3 mm", finish: "-D grey stain, -L clear" }
+      - { file: views/parts/table_top.py, title: "Top, table", part_number: CHS-200, material: "Oak 24 mm", finish: Oiled }
+      - { file: views/parts/leg.py, title: "Leg, table", part_number: CHS-210, material: "Oak 36 x 36 mm", finish: "Dark oil" }
+  assembly_instructions:
+    title: Building the chess set and its table
+    model: chess-on-table
+    steps:
+      - { title: "Table top", parts: [table_top], note: "The top is the base everything else goes on." }
+      - { title: "Legs", parts: [leg], note: "Fix one leg under each corner of the top, flush with both edges." }
+      - { title: "Board frame", parts: [board_frame], note: "Centre the board on the table. It is loose: no glue." }
+      - { title: "Inlay", parts: [inlay_tile], note: "Set the 64 tiles in the pocket, alternating colours, with a dark square at each player's left corner (a1)." }
+      - { title: "Pawns", parts: [pawn], note: "White on rank 2, black on rank 7." }
+      - { title: "Rooks, knights and bishops", parts: [rook, knight, bishop], note: "Rooks in the corners, knights next to them, then bishops." }
+      - { title: "Queens and kings", parts: [queen, king], note: "The queen stands on her own colour: white queen d1, black queen d8." }
