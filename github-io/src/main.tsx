@@ -21,6 +21,10 @@ const CAMERA_TARGET: [number, number, number] = [-0.5, 0.46, 0.1]
 
 type Status = 'loading-splat' | 'building' | 'ready' | 'error'
 
+// The placement tuner and camera readout are authoring aids: add ?debug to the
+// URL to get them back.
+const DEBUG = new URLSearchParams(window.location.search).has('debug')
+
 function App() {
   const [status, setStatus] = useState<Status>('loading-splat')
   const [error, setError] = useState<string | null>(null)
@@ -28,9 +32,10 @@ function App() {
   const [cam, setCam] = useState<string>('')
   const camThrottle = useRef(0)
 
-  // PLACEMENT TUNER — move the chess onto the platform, then tell me the values.
-  // Arrow keys: X/Z · PgUp/PgDn: Y · [ ]: scale · , .: rotate · Shift = ×5 step.
+  // Placement tuner (?debug only). Arrow keys: X/Z · PgUp/PgDn: Y ·
+  // [ ]: scale · , .: rotate · Shift = ×5 step.
   useEffect(() => {
+    if (!DEBUG) return
     const onKey = (e: KeyboardEvent) => {
       const step = (e.shiftKey ? 5 : 1) * 0.1
       const sStep = e.shiftKey ? 0.004 : 0.001
@@ -80,6 +85,7 @@ function App() {
           enableDamping
           makeDefault
           onChange={(e) => {
+            if (!DEBUG) return
             // Throttle the HUD readout so orbiting stays smooth.
             const now = Date.now()
             if (now - camThrottle.current < 120) return
@@ -143,7 +149,8 @@ function App() {
           position: 'absolute',
           left: 18,
           top: 18,
-          maxWidth: 460,
+          maxWidth: 'min(460px, calc(100% - 36px))',
+          boxSizing: 'border-box',
           padding: '14px 16px',
           borderRadius: 16,
           border: '1px solid rgba(255,255,255,.16)',
@@ -153,7 +160,7 @@ function App() {
           font: '14px/1.4 ui-sans-serif, system-ui, sans-serif',
         }}
       >
-        <h1 style={{ margin: '0 0 6px', fontSize: 17 }}>CADBuildr chess, live on Mars</h1>
+        <h1 style={{ margin: '0 0 6px', fontSize: 17 }}>CADbuildr chess, live on Mars</h1>
         <p style={{ margin: 0, color: '#c4ccd6', fontSize: 13 }}>
           A full chess set on a table — authored entirely in the{' '}
           <a href="https://github.com/cadbuildr/chess" style={{ color: '#ffb27a' }}>
@@ -168,6 +175,7 @@ function App() {
           {status === 'ready' && 'chess rendered ✓'}
           {status === 'error' && `CAD render needs a kernel-api endpoint. ${error ?? ''}`}
         </p>
+        {DEBUG && (
         <pre
           style={{
             margin: '10px 0 0',
@@ -183,6 +191,7 @@ function App() {
 ${cam || 'camera   (orbit to set the opening shot)'}
 arrows: X/Z · PgUp/PgDn: Y · [ ]: scale · , .: rotate · Shift = big step`}
         </pre>
+        )}
       </aside>
     </div>
   )

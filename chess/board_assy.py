@@ -1,15 +1,21 @@
-from typing import ClassVar
 # %%
+"""A framed chess board with inlaid squares and the 32 pieces in their
+starting position, put together with anchors: every square is an anchor
+named like the square (``a1`` ... ``h8``), and a piece stands on a square by
+name."""
+
+from typing import ClassVar
+
 from cadbuildr.foundation import (
     Assembly,
-    Material,
+    Extrusion,
     Part,
     Point,
-    Square,
-    TFHelper,
-    show,
+    RigidJoint,
     Sketch,
-    Extrusion,
+    Square,
+    make_anchor,
+    show,
 )
 
 from chess.bishop_part import Bishop
@@ -19,107 +25,107 @@ from chess.pawn_part import Pawn
 from chess.queen_part import Queen
 from chess.rook_part import Rook
 
+__all__ = ["ChessBoard", "FILES", "RANKS", "STARTING_POSITION"]
+
+FILES = "abcdefgh"
+RANKS = "12345678"
+
+PIECES = {"K": King, "Q": Queen, "R": Rook, "B": Bishop, "N": Knight, "P": Pawn}
+
+#: Square -> piece letter, upper case for white, lower case for black.
+STARTING_POSITION = {
+    **{f"{f}1": p for f, p in zip(FILES, "RNBQKBNR")},
+    **{f"{f}2": "P" for f in FILES},
+    **{f"{f}7": "p" for f in FILES},
+    **{f"{f}8": p for f, p in zip(FILES, "rnbqkbnr")},
+}
+
+LIGHT, DARK = "plywood", "grey"
+
+
+class BoardFrame(Part):
+    """The board's body: a 15 mm frame with a 3 mm pocket for the inlay.
+
+    Anchors: ``a1`` ... ``h8`` at the centre of each square on the playing
+    surface (+Z up, +Y towards rank 8), ``inlay_a1`` ... at the pocket floor
+    under each square, and ``bottom`` at the centre of the underside.
+    """
+
+    def __init__(self, tile: float, border: float, thickness: float, inlay: float):
+        super().__init__()
+        field = 8 * tile
+        sketch = Sketch(self.xy())
+        self.add_operation(
+            Extrusion(Square.from_center_and_side(Point(sketch, 0, 0), field + 2 * border), thickness)
+        )
+        top = Sketch(self.xy().get_parallel_plane(thickness))
+        self.add_operation(
+            Extrusion(Square.from_center_and_side(Point(top, 0, 0), field), -inlay, cut=True)
+        )
+        self.paint(DARK)
+        for i, f in enumerate(FILES):
+            for j, r in enumerate(RANKS):
+                x = (i - 3.5) * tile
+                y = (j - 3.5) * tile
+                self.add_anchor(make_anchor(f"{f}{r}", (x, y, thickness)))
+                self.add_anchor(make_anchor(f"inlay_{f}{r}", (x, y, thickness - inlay)))
+        self.add_anchor(make_anchor("bottom", z_down=True))
+
+
+class InlayTile(Part):
+    """One veneer square, 0.2 mm smaller than its pocket cell."""
+
+    def __init__(self, size: float, thickness: float, color: str):
+        super().__init__()
+        sketch = Sketch(self.xy())
+        self.add_operation(Extrusion(Square.from_center_and_side(Point(sketch, 0, 0), size), thickness))
+        self.paint(color)
+        self.add_anchor(make_anchor("bottom"))
+
 
 class ChessBoard(Assembly):
-    TILE_SIZE: ClassVar[int] = 40  # Size of each square on the board
-    BOARD_SIZE: ClassVar[int] = 8  # Number of squares per dimension (8x8 for chess)
+    """The board and the pieces of ``position`` (default: the starting
+    position). a1 is a dark square and white starts on ranks 1 and 2.
 
-    def __init__(self):
+    Anchor ``bottom``: the centre of the board's underside (its +Z points
+    down, so it mates face to face with a table top).
+    """
+
+    TILE_SIZE: ClassVar[float] = 40.0
+    FRAME_BORDER: ClassVar[float] = 22.0
+    BOARD_THICK: ClassVar[float] = 15.0
+    INLAY_T: ClassVar[float] = 3.0  # inlaid squares, flush with the frame's top
+    TILE_GAP: ClassVar[float] = 0.2
+
+    def __init__(self, position: dict | None = None):
         super().__init__()
-        self.create_board()
-        self.add_pieces()
+        self.body = BoardFrame(self.TILE_SIZE, self.FRAME_BORDER, self.BOARD_THICK, self.INLAY_T)
+        self.add_component(self.body)
+        self.add_anchor(make_anchor("bottom", z_down=True))
 
-    def create_board(self):
-        # material_dark = Material()
-        # material_dark.set_diffuse_colorRGB(0, 0, 0)  # Black squares
+        for i, f in enumerate(FILES):
+            for j, r in enumerate(RANKS):
+                color = DARK if (i + j) % 2 == 0 else LIGHT  # a1 (0, 0) is dark
+                tile = InlayTile(self.TILE_SIZE - self.TILE_GAP, self.INLAY_T, color)
+                self._join(self.body.anchor(f"inlay_{f}{r}"), tile.anchor("bottom"))
 
-        # material_light = Material()
-        # material_light.set_diffuse_colorRGB(255, 255, 255)  # White squares
+        for square, letter in (STARTING_POSITION if position is None else position).items():
+            self.place(letter, square)
 
-        for row in range(self.BOARD_SIZE):
-            for col in range(self.BOARD_SIZE):
-                # Create a square for each tile
-                square = Part()
-                sketch = Sketch(square.xy())
-                tile = Square.from_center_and_side(Point(sketch, 0, 0), self.TILE_SIZE)
-                extrusion = Extrusion(tile, 5)  # Give some thickness to tiles
-                square.add_operation(extrusion)
+    def place(self, letter: str, square: str):
+        """Stand a piece (``"K"`` white king, ``"n"`` black knight...) on a square."""
+        piece = PIECES[letter.upper()]()
+        white = letter.isupper()
+        piece.paint(LIGHT if white else DARK)
+        facing = piece.FACING_DEG + (0.0 if white else 180.0)
+        seat = self.body.anchor(square)
+        if facing:
+            seat = seat.rotated_deg(facing, name=f"{square}_{letter}")
+        self._join(seat, piece.anchor("base"))
+        return piece
 
-                # Apply material based on checkerboard pattern
-                if (row + col) % 2 == 0:
-                    square.paint("plywood")
-                else:
-                    square.paint("grey")
-
-                # Translate the square to the proper position
-                tf = TFHelper()
-                tf.translate_x(
-                    col * self.TILE_SIZE
-                    - (self.BOARD_SIZE / 2) * self.TILE_SIZE
-                    + self.TILE_SIZE / 2
-                )
-                tf.translate_y(
-                    row * self.TILE_SIZE
-                    - (self.BOARD_SIZE / 2) * self.TILE_SIZE
-                    + self.TILE_SIZE / 2
-                )
-                self.add_component(square, tf.get_tf())
-
-    def add_pieces(self):
-        initial_positions = {
-            "R": Rook,
-            "N": Knight,
-            "B": Bishop,
-            "Q": Queen,
-            "K": King,
-            "P": Pawn,
-        }
-
-        # Standard chess starting positions
-        setup = [
-            ["R", "N", "B", "Q", "K", "B", "N", "R"],
-            ["P", "P", "P", "P", "P", "P", "P", "P"],
-            [None] * 8,
-            [None] * 8,
-            [None] * 8,
-            [None] * 8,
-            ["P", "P", "P", "P", "P", "P", "P", "P"],
-            ["R", "N", "B", "Q", "K", "B", "N", "R"],
-        ]
-
-        # Black pieces (rows 0 and 1)
-        self.place_pieces(setup[:2], initial_positions, color="black", y_offset=0)
-
-        # White pieces (rows 6 and 7)
-        self.place_pieces(setup[6:], initial_positions, color="white", y_offset=6)
-
-    def place_pieces(self, setup, initial_positions, color, y_offset):
-        for i, row in enumerate(setup):
-            for j, piece in enumerate(row):
-                if piece is not None:
-                    x_pos = (
-                        j * self.TILE_SIZE
-                        - (self.BOARD_SIZE / 2) * self.TILE_SIZE
-                        + self.TILE_SIZE / 2
-                    )
-                    y_pos = (
-                        (i + y_offset) * self.TILE_SIZE
-                        - (self.BOARD_SIZE / 2) * self.TILE_SIZE
-                        + self.TILE_SIZE / 2
-                    )
-
-                    piece_instance = initial_positions[piece]()  # Create the piece
-                    if color == "white":
-                        piece_instance.paint("plywood")
-                    else:
-                        piece_instance.paint("grey")
-
-                    # Translate the piece to the correct position
-                    tf = TFHelper()
-                    tf.translate_x(x_pos)
-                    tf.translate_y(y_pos)
-                    tf.translate_z(5)  # Lift the piece slightly above the board
-                    self.add_component(piece_instance, tf.get_tf())
+    def _join(self, parent_anchor, child_anchor):
+        self.add_joint(RigidJoint(parent_anchor=parent_anchor, child_anchor=child_anchor, flip=False))
 
 
 if __name__ == "__main__":

@@ -3,3 +3,7 @@ build/
 dist/
 *.egg-info/
 __pycache__/
+.cadbuildr_code/
+.venv/
+.vscode/
+.pytest_cache/

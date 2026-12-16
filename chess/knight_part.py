@@ -9,6 +9,7 @@ class Knight(ChessPiece):
     NECK_HEIGHT: ClassVar[float] = 16.97
     HEAD_WIDTH: ClassVar[float] = 13.05
     HEAD_EXTRUSION: ClassVar[float] = 5
+    FACING_DEG: ClassVar[float] = -90.0  # the head is drawn facing -X (the xz sketch looks along +Y)
 
     def __init__(self):
         super().__init__()
