@@ -1,18 +1,29 @@
-[tool.poetry]
-name = "chess"
-version = "0.1.0"
-description = "Chess"
-packages = [{include = "chess"}]
+[project]
+name = "cadbuildr-chess"
+version = "0.2.0"
+description = "A Staunton chess set, board and table modelled in CADbuildr Foundation and put together with anchors."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = ["cadbuildr-foundation>=0.4.2,<0.5"]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-cadbuildr-foundation = ">=0.2.12,<0.5.0"
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://cadbuildr--chess.cadbuildr.io"
+Source = "https://github.com/cadbuildr/chess"
+Hub = "https://hub.cadbuildr.com/projects/cadbuildr/chess"
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["chess"]
 
 [tool.cadbuildr]
 logo = "logo.png"
-
-[tool.cadbuildr.dependencies]
-cadbuildr-foundation = ">=0.2.12,<0.5.0"
 
 # The site in github-io/ is built by .github/workflows/deploy.yml and pushed
 # to the gh-pages branch; the CADbuildr site host publishes that branch at
@@ -22,11 +33,10 @@ dir = "."
 branch = "gh-pages"
 
 [tool.cadbuildr.hub]
+description = "A Staunton chess set on its inlaid board and a small table. Every square is an anchor; every piece is joined to its square."
 preview = "preview.png"
 
-# Without this, `pip install .` falls back to setuptools, which does not read
-# the Poetry tables above: the package installs as chess 0.0.0 with no
-# dependencies.
-[build-system]
-requires = ["poetry-core>=1.9"]
-build-backend = "poetry.core.masonry.api"
+[[tool.cadbuildr.hub.showcase]]
+title = "On its table"
+path = "docs/table.png"
+description = "The board sits on the table's top anchor; the legs hang from the top's leg anchors"

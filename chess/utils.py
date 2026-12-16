@@ -1,6 +1,6 @@
 from typing import ClassVar
 # %%
-from cadbuildr.foundation import Part, Sketch, Axis, Line, Point
+from cadbuildr.foundation import Axis, Line, Part, Point, Sketch, make_anchor
 
 
 class ChessPiece(Part):
@@ -12,8 +12,14 @@ class ChessPiece(Part):
     STEM_HEIGHT: ClassVar[float] = 2  # Height of stem connection
     TOTAL_HEIGHT: ClassVar[float] = 75  # Standard height for pieces
 
+    #: Turn (degrees about +Z) that makes the piece face +Y, the opponent of
+    #: the side that starts on rank 1. Only the knight has a face.
+    FACING_DEG: ClassVar[float] = 0.0
+
     def __init__(self):
         super().__init__()
+        # The centre of the underside: what stands on a square.
+        self.add_anchor(make_anchor("base"))
 
     def create_base_sketch(self, sketch):
         """Creates the common base shape used by all pieces"""
