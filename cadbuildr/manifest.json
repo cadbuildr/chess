@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "project": "cadbuildr/chess",
+  "commit": "65608f3f7e4b2fa107cbd38e5a8e41b8687ed84e",
+  "builtAt": "2026-12-19T08:40:27Z",
+  "foundation": "0.4.2",
+  "renderer": "d41db9e1cc78",
+  "default": "chess-on-table",
+  "entries": [
+    {
+      "id": "chess-on-table",
+      "title": "Chess on table",
+      "source": "github-io/examples/chess-on-table.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:9bce493eeed254a5b80514342b65bf9ce5566ea8402dcad36c8bb5dccc980912",
+      "parts": 102,
+      "triangles": 346496,
+      "artifacts": {
+        "mesh": {
+          "url": "chess-on-table/mesh.json",
+          "format": "kernel-json",
+          "bytes": 5354116,
+          "sha256": "9348bdabe2016e8d1ac29b6c5198c8f2d8a580d06f642a074ba4929b94faff5f"
+        },
+        "glb": {
+          "url": "chess-on-table/model.glb",
+          "bytes": 3083400,
+          "sha256": "7ddd5811af0ca4969ba93294fdcc296ea85804012036ca44e251fda445e3c3a4"
+        },
+        "dag": {
+          "url": "chess-on-table/dag.json",
+          "bytes": 612823,
+          "sha256": "5b9887a5ad948d342e192f0b4ac060d02f8782e82ec2bea897dabcafe492f9a5"
+        },
+        "thumbnail": {
+          "url": "chess-on-table/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 66869,
+          "sha256": "8c61a9a04092539b9c5512d53d3a1f962feff67f848424c2ab54398c12502e61"
+        },
+        "step": {
+          "url": "chess-on-table/step.zip",
+          "files": 102,
+          "bytes": 1201764,
+          "sha256": "8bb858fa5449b6718eefe9e07abb7b7fd7ccb20aaeab00de312f1e7b731258fa"
+        }
+      }
+    },
+    {
+      "id": "board",
+      "title": "Board",
+      "source": "views/board.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:4bd66c7b518b6c03b20c26d1db8b910d3b10f51011e63bfa2eb4989deff10381",
+      "parts": 97,
+      "triangles": 346180,
+      "artifacts": {
+        "mesh": {
+          "url": "board/mesh.json",
+          "format": "kernel-json",
+          "bytes": 5326511,
+          "sha256": "a9fe1e5c360e678f7c79734799009793bd8c53b4e634b661e2997532fa9c36b5"
+        },
+        "glb": {
+          "url": "board/model.glb",
+          "bytes": 3063908,
+          "sha256": "bdd18418c6aef613a2fa3d6eb2e04a1dca74b5f31c6a0248a83bd1ebf85347ae"
+        },
+        "dag": {
+          "url": "board/dag.json",
+          "bytes": 582082,
+          "sha256": "90b73a65e75863aa3af14b0bbb2afce0040d67ba0d802e7efde6b158785b39db"
+        },
+        "thumbnail": {
+          "url": "board/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 124129,
+          "sha256": "dd0b144d9510a010aa8c81ab67b30c75e1d3cec8c6ce71feb199ee99d93a237b"
+        },
+        "step": {
+          "url": "board/step.zip",
+          "files": 97,
+          "bytes": 1170907,
+          "sha256": "c85906cd432526d96e5450ffab5abb0324295d3605993f68a724da45a937fd46"
+        }
+      }
+    },
+    {
+      "id": "king",
+      "title": "King",
+      "source": "views/king.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:80032cd30f94ccc4bfc5402688a2219d20b0ad8ea8ce8381bc9362ef4fd80225",
+      "parts": 1,
+      "triangles": 10924,
+      "artifacts": {
+        "mesh": {
+          "url": "king/mesh.json",
+          "format": "kernel-json",
+          "bytes": 909648,
+          "sha256": "069234c19778bdbd2d28278880b8ef690491ee96121227993f267afa4718682c"
+        },
+        "glb": {
+          "url": "king/model.glb",
+          "bytes": 525204,
+          "sha256": "699ec4de75ce584b7c6136c8e6ea936b9d5a3261ccc8ea14c436bec8591543b0"
+        },
+        "dag": {
+          "url": "king/dag.json",
+          "bytes": 24785,
+          "sha256": "9758acbf71519a8fd6a82198803a3feb25402fcd630f5df1431468eff7dce386"
+        },
+        "thumbnail": {
+          "url": "king/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 43690,
+          "sha256": "5a64671e471b0b003aafe68a442f4a0576857b4375aaa91d9842fb238fb041b9"
+        },
+        "step": {
+          "url": "king/step.zip",
+          "files": 1,
+          "bytes": 65047,
+          "sha256": "ff9c59a43a15645c6d992ad93eb42297d95628493c7aa1d25a71fda21e556782"
+        }
+      }
+    },
+    {
+      "id": "knight",
+      "title": "Knight",
+      "source": "views/knight.py",
+      "params": {},
+      "kernel": "ironstream",
+      "kernelVersion": "0.1.0",
+      "meshCacheKey": "v2:53500ca1946dac414c9e2064dc6d8e012c213bc477815823b36394d291f9208b",
+      "parts": 1,
+      "triangles": 5192,
+      "artifacts": {
+        "mesh": {
+          "url": "knight/mesh.json",
+          "format": "kernel-json",
+          "bytes": 426771,
+          "sha256": "c89dd31ab0631317599c9164f6be03e0902fac0a36487ac7d24af37ea3801fce"
+        },
+        "glb": {
+          "url": "knight/model.glb",
+          "bytes": 250052,
+          "sha256": "f3244b9bcadc56afff6b83bedf509f09ad26186953878ef6c21973cf2f73fbd6"
+        },
+        "dag": {
+          "url": "knight/dag.json",
+          "bytes": 21072,
+          "sha256": "ccc1a2023ef1a4dfcebda774a4e898b3dd8d83730c9fa66f422447ebfdccdf50"
+        },
+        "thumbnail": {
+          "url": "knight/thumbnail.png",
+          "width": 800,
+          "height": 600,
+          "bytes": 42636,
+          "sha256": "b67cc40ed0aa14eae0c266439e12c17a1ff462504875d7a31286baca3dd8c13f"
+        },
+        "step": {
+          "url": "knight/step.zip",
+          "files": 1,
+          "bytes": 37767,
+          "sha256": "8ba174b1c16adf1920ff07e5cbd25eac5f143333f8990624266c1ba9d3024755"
+        }
+      }
+    }
+  ]
+}
