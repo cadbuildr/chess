@@ -4,6 +4,7 @@
 version: 1
 entry: chess-on-table
 title: Chess
+formats: [hero, square]
 look: studio
 beats:
   - orbit: { turns: 0.5, from: iso }
