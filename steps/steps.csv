@@ -1,0 +1,9 @@
+step,title,stage,tools,photo
+STEP-01,"3D-print the 16 white (natural PLA) and 16 black (grey PLA) Staunton pieces at 0.2 mm layers",Pieces,"FDM 3D printer, natural & grey PLA",preview.png
+STEP-02,"Deburr and inspect all 32 pieces, verifying base diameters <= 30 mm (75% of 40 mm square)",Pieces,"Flush cutters, 240–400 grit sandpaper, calipers",preview.png
+STEP-03,"Machine the 364 x 364 x 15 mm birch plywood board frame with a 3 mm deep inlay pocket and apply grey stain",Board,"CNC router or table saw & router, grey wood stain, brush",preview.png
+STEP-04,"Cut 64 birch plywood inlay tiles (39.8 x 39.8 x 3 mm) and finish 32 in grey stain and 32 in clear finish",Board,"Laser cutter or table saw, grey stain, clear finish",preview.png
+STEP-05,"Set the 64 tiles into the 3 mm board pocket alternating colours (a1 dark), checking flushness within 0.1 mm",Board,"Wood glue, clamps, straightedge",preview.png
+STEP-06,"Machine the 520 x 520 x 24 mm oak table top with R12 corners and cut four 36 x 36 x 300 mm oak legs",Table,"Table saw, router (R12 bit), mitre saw, orbital sander",docs/table.png
+STEP-07,"Finish the oak top with oil and the four legs with dark oil, then fix one leg under each corner flush with both edges",Table,"Wood oil, dark oil, rags, drill/driver",docs/table.png
+STEP-08,"Centre the loose inlaid board on the table (78 mm overhang all around) and place the 32 pieces on ranks 1–2 and 7–8 (white queen d1, black queen d8)",Assembly,None,docs/table.png
